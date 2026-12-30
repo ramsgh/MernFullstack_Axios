@@ -15,8 +15,11 @@ export default function LoginForm({ onLoginSuccess }) {
     setError(null);
 
     try {
+
       // 1. API Call using Axios
-      const response = await axiosClient.post('/auth/login', { email, password });
+      const response = await axiosClient.post('/auth/login', { email, password }); //Server Backend Endpoint: http://localhost:5000/api/v1/auth/login
+
+      console.log('Login successful:', response.data);
       
       const { token, user } = response.data;
 
